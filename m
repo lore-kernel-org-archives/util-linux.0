@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1793118158;
-	b=hOIpMFFZRciFUw2Uh4SzGvtFJuBCriNSIl5QZO5+jkSogWlR0yw75haN8CeXh940lUW4
-	 nvIGTCYgwRvcfGkzuZBqrR4KERM+vHDc55/HyC+eocSqk2IFevQUyDxPpDY72SNjePiKv
-	 9hlEfU9Mcvg5t01DUhmAnOYVjh/cDv0ll4nPVjvdsKOFymr+S3S9q6lx5ndGq1MlIsN8i
-	 5QYGbHqwQjvOcZInETm30wrXHP2CisOuEB3yTLmc96Cj4yezNff5r+7vnjXaLK87yqvXg
-	 FrUoY6YjUgG8LHukcO9B5kMFbJztMOv55H6JxMbN6F7jReTtWSdG/PQ6ky0vl5K96iw==
+	t=1796894137;
+	b=VRe8gXmlXd/PicexLt94dZryZQOANttYu5yytCD+j7M1NVH8Co0jJWuITg612cmuUcx8
+	 GfyLxI61pctvlK0puH0vcr9gWAUBRVoG5iktTgMAGgkpo/qYT39OlKPQqtSm9lTEnQGpW
+	 co2gPccz3PD+uvlLgjamrdDbL10QMKt3LTQVQBhXXuK0LXBAm4ZAQ4WLPRUpxDM6mfeH7
+	 ah0gZAy/WJ1jEGI9QZ+DvwRyFHiCfhP3Jdf67K1oH8XCk+fZuhf82+3ntWk73g0h2Jguf
+	 sIMEuWL5tIfRM85l3iOPTFAgvHENS7NpMePAS3yLprCcPfWbQTqmj3xkZ4qCKCJ/+vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1793118158;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=BWGkbn9c7cFX+ovbl04OLKBF5w/QAe/48HtdDnWfsro=;
-	b=W3nIkNO+VXvagvJ9B+P1a/tr0GF9+raUTtEL+5jLY+Rrvj6oPqD0ATjA4NPbV98cMfYe
-	 R2ATJkhp31gi3lF0/yl8gePzKiPAPbK0sLDjGiM+8Y2WJ1Sa3dgPfrY/mqGwlSUW+uhfS
-	 +AuG1xmeQ1bP3hHmDh3Pm454hBG5OSl2CAlXo/0ob2pG3ORwljPDombAxLI6Kx1UtdMIS
-	 oXclD9L7a8B/LP9i6fqSSbL+va9TmWfJAD63rAElhWow6JHq68iyqRgnhAdoKFeA/4TEG
-	 9EmfROuQ8NDGrsH8RhpQFMzYuH21cJ3D/mogczqCOk4InBqcF18EUd1v65Id11fT6xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894137;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Debian-User;
+	bh=iSkyy1VoWBiLJ6KU5g4OozZ7Qzo6JSbR5ZfL50AClu0=;
+	b=jUOT3Es5+Tbi7uwBheoyVBka0jz5k5Ttdiz2mqsnNtxzzV2grTSQVO994zseld2lhWq0
+	 z9uutZstI2cBL4t9jnFagLWfyJ3SFbqLyD1YCGBPVXukFTrPP+GGGJyy9xYQC4peIdQz4
+	 At9mwgQJZMe14xEMVVEWD5v4aywpDlpTTqQj7f+SElO2/d7LEl3/dgLPVYrt/6mmU2qo0
+	 4JQLggs8VwEp+M+xG9NQlO3ZR4MoTwsn1BgpElHeizm0EkfveLhS01bdp5ND1Dh38JCz3
+	 EDVzfJ4UizJP/78vgZba70ti6NPUfFGU0hOlQR/LBOi5PyR0blepSh20t9aaolQjzlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WHMCnGdE;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14FB1606A334
-	for <util-linux@vger.kernel.org>; Tue, 27 Oct 2026 16:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14FB1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=ZaQXUbpB;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA287606A336
+	for <util-linux@vger.kernel.org>; Thu, 10 Dec 2026 09:15:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA287606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WHMCnGdE
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0A65A15A1;
-	Tue, 27 Oct 2026 09:22:33 -0700 (PDT)
-Received: from u200865.usa.arm.com (U203867.austin.arm.com [10.118.30.58])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 152753F59E;
-	Tue, 27 Oct 2026 09:22:36 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1793118156; bh=wkEjAsZt6Q9TfkokeG8Ik9lpFpbB0WSvdSJFuc7yank=;
-	h=From:To:Cc:Subject:Date:From;
-	b=WHMCnGdEpWa6cKg5MX7ox8i8SJsM2dRvEzoxjcRAP+a1Nv2m2oDCzhWd4AQXYlyFp
-	 +SSqq1aD1j5hs808veuGeFSqtrbFaQ+e+GydQKlXaFW1+zjjglKFuXirYIbtvpvPov
-	 1o0wU260FVW2wu4wLmLbwZdZS4f8UEFWPqht9POw=
-From: Jeremy Linton <jeremy.linton@arm.com>
-To: util-linux@vger.kernel.org
-Cc: Jeremy Linton <jeremy.linton@arm.com>,
-	Jonathan Thackray <jonathan.thackray@arm.com>
-Subject: [PATCH] lscpu: New Arm C2-Ultra, fix ordering
-Date: Tue, 27 Oct 2026 11:22:30 -0500
-Message-ID: <20261027162230.175940-1-jeremy.linton@arm.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=ZaQXUbpB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:In-Reply-To:Content-Type:MIME-Version:
+	Message-ID:Subject:To:From:Date:Reply-To:Cc:Content-Transfer-Encoding:
+	Content-ID:Content-Description:References;
+	bh=iSkyy1VoWBiLJ6KU5g4OozZ7Qzo6JSbR5ZfL50AClu0=; b=ZaQXUbpBAjtxR7lo5fMIJffLnL
+	KNOxwOR224jSOyG6UnzGZOrTVZMTDqBTCCQBu65RVweERmOGZ9A8xsFTafhjdaE7njdkib5o/1RGx
+	KCnJuoJWLbc9gz5Dja0V98LI91FbiP30fDNY+A083wnfzP+Ymr7swu2S/CoX63CHzbGpjs7SdLoPt
+	UfK7uSFPMTMO1NhaySSfNG8fKyKtHrTfnzNu199QyQhSNe12Zb9hLshBDh+eSmO8FB9WSDCJ+9PA5
+	6SebYLhAMpgnei7uF+xnuWlkj13faSfaX3OgasGfA6nf4ARoJNOHp59AHTjWS0KyNBQCnhiBwnTLZ
+	PIwKmG8Q==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <zeha@debian.org>)
+	id 1xbaFS-000QZY-29;
+	Thu, 10 Dec 2026 09:15:34 +0000
+Date: Thu, 10 Dec 2026 10:15:32 +0100
+From: Chris Hofstaedtler <zeha@debian.org>
+To: Simon Richter <sjr@debian.org>, 1156972@bugs.debian.org,
+	util-linux@vger.kernel.org, masatake@gmail.com
+Subject: Re: Bug#1156972: tests fail if fd 3 is already open
+Message-ID: <axpttLCdnAEmpZOy@per.namespace.at>
 X-Mailing-List: util-linux@vger.kernel.org
 List-Id: <util-linux.vger.kernel.org>
 List-Post: <mailto:util-linux@vger.kernel.org>
@@ -58,52 +64,30 @@ List-Unsubscribe: <mailto:util-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:util-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179689250051.77535.17553503416439555513.reportbug@simon>
+X-Debian-User: zeha
 
-Arm has announced the C2-Ultra with a TRM here:
-https://support.arm.com/documentation/109736/latest/
+Hi Masatake et al,
 
-Also, put a couple out of order parts, in ascending order.
+On Thu, Dec 10, 2026 at 05:48:20PM +0900, Simon Richter wrote:
+> Package: util-linux
+> Version: 2.38.1-5+deb12u4
+> Severity: minor
 
-Cc: Jonathan Thackray <jonathan.thackray@arm.com>
-Signed-off-by: Jeremy Linton <jeremy.linton@arm.com>
----
- sys-utils/lscpu-arm.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> I've tried to build the package with a flock(2) lock held, which led to
+> an error from the testsuite, as the lsfd/mkfds-rw-character-device and
+> lsfd/mkfds-symlink tests assume that the file they open will be file
+> descriptor 3.
+> 
+> This is probably annoying to fix properly.
 
-diff --git a/sys-utils/lscpu-arm.c b/sys-utils/lscpu-arm.c
-index 84b5d1665..0e19db505 100644
---- a/sys-utils/lscpu-arm.c
-+++ b/sys-utils/lscpu-arm.c
-@@ -52,8 +52,8 @@ static const struct id_part arm_part[] = {
-     { 0xc08, "Cortex-A8" },
-     { 0xc09, "Cortex-A9" },
-     { 0xc0d, "Cortex-A17" },	/* Originally A12 */
--    { 0xc0f, "Cortex-A15" },
-     { 0xc0e, "Cortex-A17" },
-+    { 0xc0f, "Cortex-A15" },
-     { 0xc14, "Cortex-R4" },
-     { 0xc15, "Cortex-R5" },
-     { 0xc17, "Cortex-R7" },
-@@ -84,9 +84,9 @@ static const struct id_part arm_part[] = {
-     { 0xd16, "Cortex-R52+" },
-     { 0xd20, "Cortex-M23" },
-     { 0xd21, "Cortex-M33" },
--    { 0xd24, "Cortex-M52" },
-     { 0xd22, "Cortex-M55" },
-     { 0xd23, "Cortex-M85" },
-+    { 0xd24, "Cortex-M52" },
-     { 0xd40, "Neoverse-V1" },
-     { 0xd41, "Cortex-A78" },
-     { 0xd42, "Cortex-A78AE" },
-@@ -117,6 +117,7 @@ static const struct id_part arm_part[] = {
-     { 0xd8e, "Neoverse-N3" },
-     { 0xd8f, "Cortex-A320" },
-     { 0xd90, "C1-Premium" },
-+    { 0xd96, "C2-Ultra" },
-     { -1, "unknown" },
- };
- 
--- 
-2.56.0
+Right. Maybe this situation could be detected situation and the 
+tests could skip be skipped?
 
+Unfortunately the Debian Policy does not make any guarantees 
+regarding file descriptors :-\
+
+Best,
+Chris
