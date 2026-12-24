@@ -1,60 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894137;
-	b=VRe8gXmlXd/PicexLt94dZryZQOANttYu5yytCD+j7M1NVH8Co0jJWuITg612cmuUcx8
-	 GfyLxI61pctvlK0puH0vcr9gWAUBRVoG5iktTgMAGgkpo/qYT39OlKPQqtSm9lTEnQGpW
-	 co2gPccz3PD+uvlLgjamrdDbL10QMKt3LTQVQBhXXuK0LXBAm4ZAQ4WLPRUpxDM6mfeH7
-	 ah0gZAy/WJ1jEGI9QZ+DvwRyFHiCfhP3Jdf67K1oH8XCk+fZuhf82+3ntWk73g0h2Jguf
-	 sIMEuWL5tIfRM85l3iOPTFAgvHENS7NpMePAS3yLprCcPfWbQTqmj3xkZ4qCKCJ/+vw==
+	t=1798143235;
+	b=Dc0+bnKggy7vAeGZv6E8//vWp9cUqVWJLwjTbHBfhaftJK/9mMAHh7akhGOojOEb3o0G
+	 NbKS7rNmwR/yCGVs6ZUY058sLaiaJZGDuWisnuIgFgKdmrv3XH9+j8ysHVPHMJ6WWQADs
+	 t32ZlrCI8a3PqlsUufyohF79BDRj/9JSPcscdyxBt512Hbw7RI63xFp797MUaYwPbJn1y
+	 JU6eGxQvNUXk9nNJyW7QH45YZqFplQ2Xmzuacme2e1AVK7F8+tRd43yUQcZTOqPUzODIi
+	 v+UOOy4N6VoEJM34j69Ba35TcjvVKkFTIJtOPioMGiXhNEIhsUpo7Db/DiGKLiWPscA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894137;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Debian-User;
-	bh=iSkyy1VoWBiLJ6KU5g4OozZ7Qzo6JSbR5ZfL50AClu0=;
-	b=jUOT3Es5+Tbi7uwBheoyVBka0jz5k5Ttdiz2mqsnNtxzzV2grTSQVO994zseld2lhWq0
-	 z9uutZstI2cBL4t9jnFagLWfyJ3SFbqLyD1YCGBPVXukFTrPP+GGGJyy9xYQC4peIdQz4
-	 At9mwgQJZMe14xEMVVEWD5v4aywpDlpTTqQj7f+SElO2/d7LEl3/dgLPVYrt/6mmU2qo0
-	 4JQLggs8VwEp+M+xG9NQlO3ZR4MoTwsn1BgpElHeizm0EkfveLhS01bdp5ND1Dh38JCz3
-	 EDVzfJ4UizJP/78vgZba70ti6NPUfFGU0hOlQR/LBOi5PyR0blepSh20t9aaolQjzlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798143235;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iBX8u8G2a1YBDN+/PNvVMK2UjG4h1MhEwzj2q3PVaNM=;
+	b=zfa6w2N/F1jW0ySDsFFpcmvppLzXx6GocEMzSHu7hXQ7mche5G5AQwnwKtMPF0nLj2Pv
+	 A2wdY0ZCAihGpWzrt2Z21K6x7epCBrLGCZQzfR6cBFiftfxpdcuTiCBEaexIu20z2Sipg
+	 EUvUSSR34qlqAodvdCQ9BQMxzzdu0lnfUAQfAWw1HkncTPXqRccQ7desr+Zjm0PL9Iq5x
+	 tz56tL7qKhk7QM9ZjMaeFXdjQoXQ+db/P9afzxiUP10QsMXFntb1xp8vXGtMc3a9cLZOG
+	 b+aTH+M7jYlUAIS4qLU0JcaVJILvxVOQf7K+T0VznZZZgAjPUfI3HZblsQRBAUlmCBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=ZaQXUbpB;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPd1VoCX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA287606A336
-	for <util-linux@vger.kernel.org>; Thu, 10 Dec 2026 09:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA287606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F80606A31A
+	for <util-linux@vger.kernel.org>; Thu, 24 Dec 2026 20:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=ZaQXUbpB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:In-Reply-To:Content-Type:MIME-Version:
-	Message-ID:Subject:To:From:Date:Reply-To:Cc:Content-Transfer-Encoding:
-	Content-ID:Content-Description:References;
-	bh=iSkyy1VoWBiLJ6KU5g4OozZ7Qzo6JSbR5ZfL50AClu0=; b=ZaQXUbpBAjtxR7lo5fMIJffLnL
-	KNOxwOR224jSOyG6UnzGZOrTVZMTDqBTCCQBu65RVweERmOGZ9A8xsFTafhjdaE7njdkib5o/1RGx
-	KCnJuoJWLbc9gz5Dja0V98LI91FbiP30fDNY+A083wnfzP+Ymr7swu2S/CoX63CHzbGpjs7SdLoPt
-	UfK7uSFPMTMO1NhaySSfNG8fKyKtHrTfnzNu199QyQhSNe12Zb9hLshBDh+eSmO8FB9WSDCJ+9PA5
-	6SebYLhAMpgnei7uF+xnuWlkj13faSfaX3OgasGfA6nf4ARoJNOHp59AHTjWS0KyNBQCnhiBwnTLZ
-	PIwKmG8Q==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <zeha@debian.org>)
-	id 1xbaFS-000QZY-29;
-	Thu, 10 Dec 2026 09:15:34 +0000
-Date: Thu, 10 Dec 2026 10:15:32 +0100
-From: Chris Hofstaedtler <zeha@debian.org>
-To: Simon Richter <sjr@debian.org>, 1156972@bugs.debian.org,
-	util-linux@vger.kernel.org, masatake@gmail.com
-Subject: Re: Bug#1156972: tests fail if fd 3 is already open
-Message-ID: <axpttLCdnAEmpZOy@per.namespace.at>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPd1VoCX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82EAF1F000DA;
+	Thu, 24 Dec 2026 20:13:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798143235;
+	bh=iBX8u8G2a1YBDN+/PNvVMK2UjG4h1MhEwzj2q3PVaNM=;
+	h=From:To:Cc:Subject:Date;
+	b=fPd1VoCXCZT8w98nkLVaCMGecuItToEnygk7fyuZK4GT+rTZhA0KN0t6UYKSy6KaY
+	 cGHKwiFUmavaNZ0cjktnZ8vRJtuHXebscP6pnyMmC9ASTobDR0ZAMne+fbnLAe8aP9
+	 97E9z0T+EKB/fnfGDOpLl3v8BLXO7v64fX6RchCfBgeHFTjJXLvGQJrE0TfVaKpDHa
+	 gkSVcf22AvWnG9e8vOs2cXueJQiY67yK/dBatK5RPPL7l9m8sBf1EGVluEJ37u5dUE
+	 SK1X4IMcN5kQEbcyo3f+Vl2f0PBP4DEYOeBcaVpZRjbiwAgk+MZdmL1UbK4NS2rB+w
+	 f4oUEYELyOq7g==
+From: Zorro Lang <zlang@kernel.org>
+To: util-linux@vger.kernel.org
+Cc: Karel Zak <kzak@redhat.com>
+Subject: [PATCH] libmount: restore the original fstype on failed mount attempts
+Date: Fri, 25 Dec 2026 04:13:52 +0800
+Message-ID: <20261224201352.1370907-1-zlang@kernel.org>
+X-Mailer: git-send-email 2.52.1
 X-Mailing-List: util-linux@vger.kernel.org
 List-Id: <util-linux.vger.kernel.org>
 List-Post: <mailto:util-linux@vger.kernel.org>
@@ -64,30 +55,60 @@ List-Unsubscribe: <mailto:util-linux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:util-linux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <179689250051.77535.17553503416439555513.reportbug@simon>
-X-Debian-User: zeha
+Content-Transfer-Encoding: 8bit
 
-Hi Masatake et al,
+do_mount() temporarily substitutes @try_type for the context fstype
+when trying the type, but on failure it only restores the original
+when the original was non-NULL.  When the fstype is unknown and
+guessed from a list (do_mount_by_pattern()), the original is NULL and
+the first guessed type leaks into the context after the loop.  The
+read-only fallback in mnt_context_mount() then retries with that
+stale type and fails with EINVAL instead of mounting the filesystem
+read-only.
 
-On Thu, Dec 10, 2026 at 05:48:20PM +0900, Simon Richter wrote:
-> Package: util-linux
-> Version: 2.38.1-5+deb12u4
-> Severity: minor
+The substitution happens exactly when @try_type is non-NULL, so key
+the restore on that rather than on the original being non-NULL.  The
+restored value may be NULL; the read-only fallback then re-runs the
+type list with MS_RDONLY and succeeds.
 
-> I've tried to build the package with a flock(2) lock held, which led to
-> an error from the testsuite, as the lsfd/mkfds-rw-character-device and
-> lsfd/mkfds-symlink tests assume that the file they open will be file
-> descriptor 3.
-> 
-> This is probably annoying to fix properly.
+Reproducer (btrfs seed device inside the udev re-probe window, as
+seen with fstests btrfs/162):
 
-Right. Maybe this situation could be detected situation and the 
-tests could skip be skipped?
+  mkfs.btrfs /dev/<dev>
+  btrfstune -S 1 /dev/<dev>
+  # udev has not re-probed the device yet, so its database carries
+  # only the partition UUID and no ID_FS_TYPE
+  echo "E:ID_PART_ENTRY_UUID=deadbeef" > /run/udev/data/b<major>:<minor>
+  mount /dev/<dev> /mnt
 
-Unfortunately the Debian Policy does not make any guarantees 
-regarding file descriptors :-\
+Without the fix mount(8) reports "wrong fs type, bad option, bad
+superblock"; with the fix the filesystem is mounted read-only.
 
-Best,
-Chris
+Signed-off-by: Zorro Lang <zlang@kernel.org>
+---
+ libmount/src/context_mount.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/libmount/src/context_mount.c b/libmount/src/context_mount.c
+index dd7a17b..535ed67 100644
+--- a/libmount/src/context_mount.c
++++ b/libmount/src/context_mount.c
+@@ -602,7 +602,14 @@ static int do_mount(struct libmnt_context *cxt, const char *try_type)
+ 		cxt->syscall_status = 0;
+ 	}
+ 
+-	if (org_type && rc != 0) {
++	/*
++	 * Undo the temporary fstype substitution on failure.  The
++	 * original fstype may be NULL (type guessed from a list in
++	 * do_mount_by_pattern()); restoring it prevents a wrong guess
++	 * from leaking into the next attempt and lets the read-only
++	 * fallback in mnt_context_mount() re-try the full type list.
++	 */
++	if (try_type && rc != 0) {
+ 		__mnt_fs_set_fstype_ptr(cxt->fs, org_type);
+ 		org_type  = NULL;
+ 	}
+-- 
+2.52.1
+
